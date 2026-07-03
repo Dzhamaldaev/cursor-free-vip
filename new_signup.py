@@ -30,13 +30,13 @@ def cleanup_chrome_processes(translator=None):
             for pid in _chrome_process_ids:
                 try:
                     os.system(f'taskkill /F /PID {pid} /T 2>nul')
-                except:
+                except OSError:
                     pass
         else:
             for pid in _chrome_process_ids:
                 try:
                     os.kill(pid, signal.SIGTERM)
-                except:
+                except (ProcessLookupError, PermissionError, OSError):
                     pass
         _chrome_process_ids = []  # Reset the list after cleanup
     except Exception as e:
@@ -160,7 +160,7 @@ def get_random_wait_time(config, timing_type='page_load_wait'):
         # Process range time
         min_time, max_time = map(float, time_value.split('-' if '-' in time_value else ','))
         return random.uniform(min_time, max_time)
-    except:
+    except (ValueError, TypeError, AttributeError, configparser.Error):
         return random.uniform(0.1, 0.8)  # Return default value when error
 
 def setup_driver(translator=None):
@@ -238,7 +238,7 @@ def setup_driver(translator=None):
             }
             process_names = browser_process_names.get(browser_type, ['chrome'])
             before_pids = [p.pid for p in psutil.process_iter() if any(name in p.name().lower() for name in process_names)]
-        except:
+        except Exception:
             pass
             
         # Launch browser
@@ -287,7 +287,7 @@ def handle_turnstile(page, config, translator=None):
         # Parse random time range
         try:
             min_time, max_time = map(float, random_time_str.split('-'))
-        except:
+        except (ValueError, TypeError):
             min_time, max_time = 1, 3  # Default value
         
         max_retries = 2
@@ -384,7 +384,7 @@ def check_verification_success(page, translator=None):
                 return False
             
         return False
-    except:
+    except Exception:
         return False
 
 def generate_password(length=12):
@@ -670,7 +670,9 @@ def main(email=None, password=None, first_name=None, last_name=None, email_tab=N
                     if handle_turnstile(page, config, translator):
                         if translator:
                             print(f"\n{Fore.CYAN}🔄 {translator.get('register.waiting_for_verification_code')}{Style.RESET_ALL}")
-                        if handle_verification_code(page, email_tab, controller, config, translator):
+                        vc_result = handle_verification_code(page, email_tab, controller, config, translator)
+                        vc_success = vc_result[0] if isinstance(vc_result, tuple) else vc_result
+                        if vc_success:
                             success = True
                             return True, page
                         else:
@@ -691,7 +693,7 @@ def main(email=None, password=None, first_name=None, last_name=None, email_tab=N
         if page and not success:  # Only clean up when failed
             try:
                 page.quit()
-            except:
+            except Exception:
                 pass
             cleanup_chrome_processes(translator)
 

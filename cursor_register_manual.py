@@ -156,7 +156,7 @@ class CursorRegistration:
                 if browser_tab:
                     try:
                         browser_tab.quit()
-                    except:
+                    except Exception:
                         pass
                 
                 return success
@@ -171,7 +171,7 @@ class CursorRegistration:
             if browser_tab:
                 try:
                     browser_tab.quit()
-                except:
+                except Exception:
                     pass
                 
     def _get_account_info(self):
@@ -266,7 +266,7 @@ class CursorRegistration:
             if hasattr(self, 'temp_email'):
                 try:
                     self.temp_email.close()
-                except:
+                except Exception:
                     pass
 
     def update_cursor_auth(self, email=None, access_token=None, refresh_token=None, auth_type="Auth_0"):

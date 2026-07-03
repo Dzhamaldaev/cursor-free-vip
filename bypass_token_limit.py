@@ -179,7 +179,7 @@ def modify_workbench_js(file_path: str, translator=None) -> bool:
         if "tmp_path" in locals():
             try:
                 os.unlink(tmp_path)
-            except:
+            except OSError:
                 pass
         return False
     
