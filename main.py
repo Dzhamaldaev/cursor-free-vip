@@ -31,26 +31,8 @@ if platform.system() == 'Windows':
 # Initialize colorama
 init()
 
-# Define emoji and color constants
-EMOJI = {
-    "FILE": "📄",
-    "BACKUP": "💾",
-    "SUCCESS": "✅",
-    "ERROR": "❌",
-    "INFO": "ℹ️",
-    "RESET": "🔄",
-    "MENU": "📋",
-    "ARROW": "➜",
-    "LANG": "🌐",
-    "UPDATE": "🔄",
-    "ADMIN": "🔐",
-    "AIRDROP": "💰",
-    "ROCKET": "🚀",
-    "STAR": "⭐",
-    "SUN": "🌟",
-    "CONTRIBUTE": "🤝",
-    "SETTINGS": "⚙️"
-}
+# Import shared emoji constants
+from cursor_utils import EMOJI
 
 # Function to check if running as frozen executable
 def is_frozen():
