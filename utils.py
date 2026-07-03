@@ -79,7 +79,7 @@ def get_default_browser_path(browser_type='chrome'):
                 chrome_in_path = shutil.which("chrome")
                 if chrome_in_path:
                     return chrome_in_path
-            except:
+            except (ImportError, OSError):
                 pass
             # 使用默认路径
             return r"C:\Program Files\Google\Chrome\Application\chrome.exe"
@@ -147,7 +147,7 @@ def get_default_browser_path(browser_type='chrome'):
                     path = shutil.which(name)
                     if path:
                         return path
-                except:
+                except (ImportError, OSError):
                     pass
             return "/usr/bin/google-chrome"
         elif browser_type == 'edge':
@@ -165,7 +165,7 @@ def get_default_browser_path(browser_type='chrome'):
                     path = shutil.which(name)
                     if path:
                         return path
-                except:
+                except (ImportError, OSError):
                     pass
             return "/usr/bin/opera-gx"
         elif browser_type == 'brave':
@@ -177,7 +177,7 @@ def get_default_browser_path(browser_type='chrome'):
                     path = shutil.which(name)
                     if path:
                         return path
-                except:
+                except (ImportError, OSError):
                     pass
             return "/usr/bin/brave-browser"
     
@@ -231,4 +231,4 @@ def get_random_wait_time(config, timing_key):
         
     except (ValueError, TypeError, AttributeError):
         # Return default value if any error occurs
-        return random.uniform(0.5, 1.5) 
+        return random.uniform(0.5, 1.5)

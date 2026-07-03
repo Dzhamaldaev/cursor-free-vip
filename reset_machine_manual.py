@@ -416,7 +416,7 @@ def modify_workbench_js(file_path: str, translator=None) -> bool:
         if "tmp_path" in locals():
             try:
                 os.unlink(tmp_path)
-            except:
+            except OSError:
                 pass
         return False
 
@@ -459,7 +459,10 @@ def modify_main_js(main_path: str, translator) -> bool:
     except Exception as e:
         print(f"{Fore.RED}{EMOJI['ERROR']} {translator.get('reset.modify_file_failed', error=str(e))}{Style.RESET_ALL}")
         if "tmp_path" in locals():
-            os.unlink(tmp_path)
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
         return False
 
 def patch_cursor_get_machine_id(translator) -> bool:

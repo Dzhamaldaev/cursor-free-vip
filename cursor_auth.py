@@ -22,6 +22,7 @@ EMOJI = {
 class CursorAuth:
     def __init__(self, translator=None):
         self.translator = translator
+        self.conn = None
         
         # Get configuration
         config = get_config(translator)
@@ -61,19 +62,20 @@ class CursorAuth:
         # Check if the database file exists
         if not os.path.exists(self.db_path):
             print(f"{Fore.RED}{EMOJI['ERROR']} {self.translator.get('auth.db_not_found', path=self.db_path) if self.translator else f'Database not found: {self.db_path}'}{Style.RESET_ALL}")
+            # Don't return — update_auth can create the database if needed
             return
 
         # Check file permissions
         if not os.access(self.db_path, os.R_OK | os.W_OK):
             print(f"{Fore.RED}{EMOJI['ERROR']} {self.translator.get('auth.db_permission_error') if self.translator else 'Database permission error'}{Style.RESET_ALL}")
-            return
+            raise PermissionError(f"Cannot read/write database: {self.db_path}")
 
         try:
             self.conn = sqlite3.connect(self.db_path)
             print(f"{Fore.GREEN}{EMOJI['SUCCESS']} {self.translator.get('auth.connected_to_database') if self.translator else 'Connected to database'}{Style.RESET_ALL}")
         except sqlite3.Error as e:
             print(f"{Fore.RED}{EMOJI['ERROR']} {self.translator.get('auth.db_connection_error', error=str(e)) if self.translator else f'Database connection error: {str(e)}'}{Style.RESET_ALL}")
-            return
+            raise
 
     def update_auth(self, email=None, access_token=None, refresh_token=None, auth_type="Auth_0"):
         conn = None

@@ -218,7 +218,7 @@ class OAuthHandler:
             
             # Verify browser launched successfully
             if not self.browser:
-                raise Exception(f"{self.translator.get('oauth.browser_failed_to_start', error=str(e)) if self.translator else 'Failed to initialize browser instance'}")
+                raise Exception(self.translator.get('oauth.browser_failed_to_start') if self.translator else 'Failed to initialize browser instance')
             
             print(f"{Fore.GREEN}{EMOJI['SUCCESS']} {self.translator.get('oauth.browser_setup_completed') if self.translator else 'Browser setup completed successfully'}{Style.RESET_ALL}")
             return True
@@ -534,7 +534,7 @@ class OAuthHandler:
                         auth_btn = self.browser.ele(f"xpath:{selector}", timeout=2)
                         if auth_btn and auth_btn.is_displayed():
                             break
-                    except:
+                    except Exception:
                         continue
                 
                 if not auth_btn:
@@ -559,7 +559,7 @@ class OAuthHandler:
                             self.browser.run_js(f"""
                             alert('{alert_message}');
                             """)
-                        except:
+                        except Exception:
                             pass  # Alert is optional
                 
                 # Wait for authentication to complete
@@ -580,7 +580,7 @@ class OAuthHandler:
                         self.browser.quit()
                         # Fix Chrome permissions after browser is closed
                         self._fix_chrome_permissions(user_data_dir)
-                except:
+                except Exception:
                     pass
             
         except Exception as e:
@@ -617,7 +617,7 @@ class OAuthHandler:
                                     if email_element:
                                         email = email_element.text
                                         print(f"{Fore.CYAN}{EMOJI['INFO']} {self.translator.get('oauth.found_email', email=email) if self.translator else f'Found email: {email}'}{Style.RESET_ALL}")
-                                except:
+                                except Exception:
                                     email = "user@cursor.sh"  # Fallback email
                                 
                                 # Check usage count
@@ -635,7 +635,7 @@ class OAuthHandler:
                                                 current = int(parts[0].strip())
                                                 limit = int(parts[1].strip())
                                                 return (limit == 50 and current >= 50) or (limit == 150 and current >= 150)
-                                            except:
+                                            except (ValueError, TypeError):
                                                 return False
 
                                         if check_usage_limits(usage_text):
@@ -678,7 +678,7 @@ class OAuthHandler:
             
             # Setup browser
             if not self.setup_browser():
-                print(f"{Fore.RED}{EMOJI['ERROR']} {self.translator.get('oauth.browser_failed', error=str(e)) if self.translator else 'Browser failed to initialize'}{Style.RESET_ALL}")
+                print(f"{Fore.RED}{EMOJI['ERROR']} {self.translator.get('oauth.browser_failed') if self.translator else 'Browser failed to initialize'}{Style.RESET_ALL}")
                 return False, None
             
             # Navigate to auth URL
@@ -700,7 +700,7 @@ class OAuthHandler:
                         auth_btn = self.browser.ele(f"xpath:{selector}", timeout=2)
                         if auth_btn and auth_btn.is_displayed():
                             break
-                    except:
+                    except Exception:
                         continue
                 
                 if not auth_btn:
@@ -727,7 +727,7 @@ class OAuthHandler:
                 try:
                     if self.browser:
                         self.browser.quit()
-                except:
+                except Exception:
                     pass
             
         except Exception as e:
@@ -770,7 +770,7 @@ class OAuthHandler:
                         auth_btn = self.browser.ele(f"xpath:{selector}", timeout=1)
                         if auth_btn and auth_btn.is_displayed():
                             break
-                    except:
+                    except Exception:
                         continue
                 if auth_btn:
                     break
@@ -842,7 +842,7 @@ class OAuthHandler:
                                                     current = int(parts[0].strip())
                                                     limit = int(parts[1].strip())
                                                     return (limit == 50 and current >= 50) or (limit == 150 and current >= 150)
-                                                except:
+                                                except (ValueError, TypeError):
                                                     return False
 
                                             if check_usage_limits(usage_text):
@@ -899,7 +899,7 @@ class OAuthHandler:
                                                         current = int(parts[0].strip())
                                                         limit = int(parts[1].strip())
                                                         return (limit == 50 and current >= 50) or (limit == 150 and current >= 150)
-                                                    except:
+                                                    except (ValueError, TypeError):
                                                         return False
 
                                             if check_usage_limits(usage_text):
@@ -953,7 +953,7 @@ class OAuthHandler:
                     if cookies:
                         break
                     time.sleep(1)
-                except:
+                except Exception:
                     if attempt == max_retries - 1:
                         raise
                     time.sleep(1)

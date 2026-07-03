@@ -168,7 +168,7 @@ class Translator:
                     return 'ar'      # Arabic
                 case _:
                     return 'en'       # Default to English
-        except:
+        except Exception:
             return self._detect_unix_language()
     
     def _detect_unix_language(self):
@@ -236,7 +236,7 @@ class Translator:
                             return 'ar'
                         case _:
                             return 'en'
-        except:
+        except Exception:
             return 'en'
     
     def download_language_file(self, lang_code):
@@ -356,7 +356,7 @@ def print_menu():
     # Get terminal width
     try:
         terminal_width = shutil.get_terminal_size().columns
-    except:
+    except (ValueError, OSError):
         terminal_width = 80  # Default width
     
     # Define all menu items

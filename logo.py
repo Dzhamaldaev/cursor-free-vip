@@ -22,7 +22,7 @@ def get_terminal_width():
     try:
         columns, _ = shutil.get_terminal_size()/2
         return columns
-    except:
+    except (ValueError, OSError):
         return 80  # default width
 
 # center display text (not handling Chinese characters)

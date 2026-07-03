@@ -177,7 +177,7 @@ def get_token_from_sqlite(sqlite_path):
                 data = json.loads(value)
                 if isinstance(data, dict) and 'token' in data:
                     return data['token']
-            except:
+            except (json.JSONDecodeError, ValueError, TypeError):
                 continue
     except Exception as e:
         logger.error(f"get token from sqlite failed: {str(e)}")
@@ -201,7 +201,7 @@ def get_token_from_session(session_path):
                         token_match = re.search(r'"token":"([^"]+)"', content)
                         if token_match:
                             return token_match.group(1)
-                except:
+                except (OSError, IOError):
                     continue
     except Exception as e:
         logger.error(f"get token from session failed: {str(e)}")
@@ -333,9 +333,9 @@ def get_email_from_sqlite(sqlite_path):
                         # check if there's a cachedEmail field
                         if 'cachedEmail' in data:
                             return data['cachedEmail']
-                except:
+                except (json.JSONDecodeError, ValueError, TypeError):
                     pass
-            except:
+            except (ValueError, TypeError):
                 continue
     except Exception as e:
         logger.error(f"get email from sqlite failed: {str(e)}")

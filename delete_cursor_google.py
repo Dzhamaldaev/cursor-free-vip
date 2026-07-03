@@ -47,7 +47,7 @@ class CursorGoogleAccountDeleter(OAuthHandler):
                     auth_btn = self.browser.ele(f"xpath:{selector}", timeout=2)
                     if auth_btn:
                         break
-                except:
+                except Exception:
                     continue
             
             if not auth_btn:
@@ -84,7 +84,7 @@ class CursorGoogleAccountDeleter(OAuthHandler):
                             alert('Please select your Google account to continue with Cursor authentication');
                             """)
                             google_account_alert_shown = True  # Mark that we've shown the alert
-                        except:
+                        except Exception:
                             pass  # Alert is optional
                 
                 # Sleep before checking again
@@ -165,7 +165,7 @@ class CursorGoogleAccountDeleter(OAuthHandler):
                     self.browser.get("https://www.cursor.com/settings?tab=advanced")
                     print(f"{Fore.YELLOW}{EMOJI['INFO']} {self.translator.get('account_delete.direct_advanced_navigation', fallback='Trying direct navigation to advanced tab')}{Style.RESET_ALL}")
                     advanced_found = True
-                except:
+                except Exception:
                     raise Exception(self.translator.get('account_delete.advanced_tab_not_found') if self.translator else "Advanced option not found after multiple attempts")
             
             # Wait for dropdown/tab content to load
@@ -190,7 +190,7 @@ class CursorGoogleAccountDeleter(OAuthHandler):
                         print(f"{Fore.CYAN}{EMOJI['INFO']} {self.translator.get('account_delete.delete_button_clicked') if self.translator else 'Clicked on Delete Account button'}{Style.RESET_ALL}")
                         delete_button_found = True
                         break
-                except:
+                except Exception:
                     continue
             
             if not delete_button_found:
@@ -219,7 +219,7 @@ class CursorGoogleAccountDeleter(OAuthHandler):
                 if delete_button_enabled:
                     print(f"{Fore.CYAN}{EMOJI['INFO']} DELETE button appears to be enabled already. Input may not be required.{Style.RESET_ALL}")
                     input_required = False
-            except:
+            except Exception:
                 pass
             
             # Type "Delete" in the confirmation input - only if required
@@ -244,7 +244,7 @@ class CursorGoogleAccountDeleter(OAuthHandler):
                             delete_input_found = True
                             time.sleep(2)
                             break
-                    except:
+                    except Exception:
                         # Try direct JavaScript input as fallback
                         try:
                             self.browser.run_js(r"""
@@ -258,7 +258,7 @@ class CursorGoogleAccountDeleter(OAuthHandler):
                             delete_input_found = True
                             time.sleep(2)
                             break
-                        except:
+                        except Exception:
                             continue
                 
                 if not delete_input_found:
@@ -312,7 +312,7 @@ class CursorGoogleAccountDeleter(OAuthHandler):
                 if delete_button_js:
                     print(f"{Fore.GREEN}{EMOJI['SUCCESS']} {self.translator.get('account_delete.delete_button_clicked', fallback='Clicked DELETE button')}{Style.RESET_ALL}")
                     confirm_button_found = True
-            except:
+            except Exception:
                 pass
             
             if not confirm_button_found:
@@ -330,7 +330,7 @@ class CursorGoogleAccountDeleter(OAuthHandler):
                             print(f"{Fore.GREEN}{EMOJI['SUCCESS']} {self.translator.get('account_delete.delete_button_clicked', fallback='Account deleted successfully!')}{Style.RESET_ALL}")
                             confirm_button_found = True
                             break
-                    except:
+                    except Exception:
                         continue
             
             if not confirm_button_found:
@@ -349,7 +349,7 @@ class CursorGoogleAccountDeleter(OAuthHandler):
             if self.browser:
                 try:
                     self.browser.quit()
-                except:
+                except Exception:
                     pass
             
 def main(translator=None):
