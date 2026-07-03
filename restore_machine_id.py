@@ -8,6 +8,7 @@ import sqlite3
 import platform
 import re
 import glob
+import subprocess
 import tempfile
 from colorama import Fore, Style, init
 from typing import Tuple
@@ -330,9 +331,11 @@ class MachineIDRestorer:
             if os.path.exists(uuid_file):
                 mac_id = ids.get("telemetry.macMachineId", "")
                 if mac_id:
-                    cmd = f'sudo plutil -replace "UUID" -string "{mac_id}" "{uuid_file}"'
-                    result = os.system(cmd)
-                    if result == 0:
+                    result = subprocess.run(
+                        ['sudo', 'plutil', '-replace', 'UUID', '-string', mac_id, uuid_file],
+                        capture_output=True
+                    )
+                    if result.returncode == 0:
                         print(f"{Fore.GREEN}{EMOJI['SUCCESS']} {self.translator.get('restore.macos_platform_uuid_updated')}{Style.RESET_ALL}")
                     else:
                         print(f"{Fore.RED}{EMOJI['ERROR']} {self.translator.get('restore.failed_to_execute_plutil_command')}{Style.RESET_ALL}")

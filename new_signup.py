@@ -26,10 +26,11 @@ def cleanup_chrome_processes(translator=None):
         
     print("\nCleaning Chrome processes launched by this script...")
     try:
+        import subprocess as _subprocess
         if os.name == 'nt':
             for pid in _chrome_process_ids:
                 try:
-                    os.system(f'taskkill /F /PID {pid} /T 2>nul')
+                    _subprocess.run(['taskkill', '/F', '/PID', str(int(pid)), '/T'], capture_output=True)
                 except:
                     pass
         else:
