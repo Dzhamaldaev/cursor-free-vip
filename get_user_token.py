@@ -36,12 +36,12 @@ def refresh_token(token, translator=None):
             # Replace :: with URL encoded version if needed
             token = token.replace('::', '%3A%3A')
             
-        # Make the request to the refresh server
-        url = f"{refresh_server}/reftoken?token={token}"
+        # Send token via POST body to avoid leaking it in URL/server logs
+        url = f"{refresh_server}/reftoken"
         
         print(f"{Fore.CYAN}{EMOJI['INFO']} {translator.get('token.refreshing') if translator else 'Refreshing token...'}{Style.RESET_ALL}")
         
-        response = requests.get(url, timeout=30)
+        response = requests.post(url, json={"token": token}, timeout=30)
         
         if response.status_code == 200:
             try:

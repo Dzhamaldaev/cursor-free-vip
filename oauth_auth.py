@@ -285,12 +285,13 @@ class OAuthHandler:
                 print(f"{Fore.CYAN}{EMOJI['INFO']} {self.translator.get('oauth.killing_browser_processes', browser=browser_type) if self.translator else f'Killing {browser_type} processes...'}{Style.RESET_ALL}")
             
             # 根据平台关闭进程
+            import subprocess as _subprocess
             if os.name == 'nt':  # Windows
                 for proc in processes:
-                    os.system(f'taskkill /f /im {proc} >nul 2>&1')
+                    _subprocess.run(['taskkill', '/f', '/im', proc], capture_output=True)
             else:  # Linux/Mac
                 for proc in processes:
-                    os.system(f'pkill -f {proc} >/dev/null 2>&1')
+                    _subprocess.run(['pkill', '-f', proc], capture_output=True)
             
             time.sleep(1)  # Wait for processes to close
         except Exception as e:

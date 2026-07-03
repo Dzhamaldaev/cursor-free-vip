@@ -7,6 +7,7 @@ import shutil
 import sqlite3
 import platform
 import re
+import subprocess
 import tempfile
 import glob
 from colorama import Fore, Style, init
@@ -725,10 +726,12 @@ class MachineIDResetter:
         try:
             uuid_file = "/var/root/Library/Preferences/SystemConfiguration/com.apple.platform.uuid.plist"
             if os.path.exists(uuid_file):
-                # Use sudo to execute plutil command
-                cmd = f'sudo plutil -replace "UUID" -string "{new_ids["telemetry.macMachineId"]}" "{uuid_file}"'
-                result = os.system(cmd)
-                if result == 0:
+                mac_id = new_ids["telemetry.macMachineId"]
+                result = subprocess.run(
+                    ['sudo', 'plutil', '-replace', 'UUID', '-string', mac_id, uuid_file],
+                    capture_output=True
+                )
+                if result.returncode == 0:
                     print(f"{Fore.GREEN}{EMOJI['SUCCESS']} {self.translator.get('reset.macos_platform_uuid_updated')}{Style.RESET_ALL}")
                 else:
                     raise Exception(f"{Fore.RED}{EMOJI['ERROR']} {self.translator.get('reset.failed_to_execute_plutil_command')}{Style.RESET_ALL}")

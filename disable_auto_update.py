@@ -188,7 +188,7 @@ class AutoUpdateDisabler:
                 
                 # 设置 updater_path 为只读
                 if self.system == "Windows":
-                    os.system(f'attrib +r "{updater_path}"')
+                    subprocess.run(['attrib', '+r', updater_path], capture_output=True)
                 else:
                     os.chmod(updater_path, 0o444)  # 设置为只读
                 
@@ -206,7 +206,7 @@ class AutoUpdateDisabler:
                     
                     # 设置 update_yml_path 为只读
                     if self.system == "Windows":
-                        os.system(f'attrib +r "{update_yml_path}"')
+                        subprocess.run(['attrib', '+r', update_yml_path], capture_output=True)
                     else:
                         os.chmod(update_yml_path, 0o444)  # 设置为只读
                     
