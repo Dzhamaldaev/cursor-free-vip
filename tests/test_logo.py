@@ -6,6 +6,16 @@ import pytest
 from logo import center_multiline_text
 
 
+FIXED_WIDTH = 80
+
+
+@pytest.fixture(autouse=True)
+def _mock_terminal_width():
+    """Pin terminal width so tests are deterministic regardless of env."""
+    with mock.patch("logo.get_terminal_width", return_value=FIXED_WIDTH):
+        yield
+
+
 class TestCenterMultilineText:
     def test_returns_string(self):
         result = center_multiline_text("hello")
@@ -13,7 +23,6 @@ class TestCenterMultilineText:
 
     def test_single_line(self):
         result = center_multiline_text("hello")
-        # Should have leading spaces
         assert result.strip() == "hello"
 
     def test_preserves_line_count(self):
@@ -32,7 +41,6 @@ class TestCenterMultilineText:
         plain = "hello"
         result_colored = center_multiline_text(colored)
         result_plain = center_multiline_text(plain)
-        # Both should have similar padding since visible text is the same length
         colored_padding = len(result_colored) - len(result_colored.lstrip())
         plain_padding = len(result_plain) - len(result_plain.lstrip())
         assert colored_padding == plain_padding
@@ -52,3 +60,9 @@ class TestCenterMultilineText:
         for line in lines:
             if line.strip():
                 assert line[0] == " " or line.strip() == line
+
+    def test_padding_amount(self):
+        result = center_multiline_text("hello")
+        padding = len(result) - len(result.lstrip())
+        expected = (FIXED_WIDTH - len("hello")) // 2
+        assert padding == expected

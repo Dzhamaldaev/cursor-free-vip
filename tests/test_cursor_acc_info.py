@@ -227,7 +227,7 @@ class TestGetTokenFromSqlite:
         finally:
             os.unlink(db_path)
 
-    def test_json_token_in_sqlite(self):
+    def test_json_token_in_sqlite_short_value(self):
         with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as f:
             db_path = f.name
 
@@ -235,7 +235,9 @@ class TestGetTokenFromSqlite:
             conn = sqlite3.connect(db_path)
             cursor = conn.cursor()
             cursor.execute("CREATE TABLE ItemTable (key TEXT, value TEXT)")
-            token_data = json.dumps({"token": "json_embedded_token_val"})
+            # Use a short JSON string (<=20 chars) so the raw-string path
+            # is skipped and the JSON parsing branch is exercised.
+            token_data = json.dumps({"token": "tok_val"})
             cursor.execute(
                 "INSERT INTO ItemTable VALUES (?, ?)",
                 ("auth_token_data", token_data),
@@ -243,10 +245,8 @@ class TestGetTokenFromSqlite:
             conn.commit()
             conn.close()
 
-            # The JSON string itself is > 20 chars, so it's returned as-is
-            # before JSON parsing is attempted
             result = get_token_from_sqlite(db_path)
-            assert result == token_data
+            assert result == "tok_val"
         finally:
             os.unlink(db_path)
 
