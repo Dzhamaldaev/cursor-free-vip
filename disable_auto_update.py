@@ -7,21 +7,10 @@ import subprocess
 from config import get_config
 import re
 import tempfile
+from cursor_utils import EMOJI
 
 # Initialize colorama
 init()
-
-# Define emoji constants
-EMOJI = {
-    "PROCESS": "🔄",
-    "SUCCESS": "✅",
-    "ERROR": "❌",
-    "INFO": "ℹ️",
-    "FOLDER": "📁",
-    "FILE": "📄",
-    "STOP": "🛑",
-    "CHECK": "✔️"
-}
 
 class AutoUpdateDisabler:
     def __init__(self, translator=None):

@@ -5,18 +5,7 @@ from colorama import Fore, Style
 from utils import get_user_documents_path, get_linux_cursor_path, get_default_driver_path, get_default_browser_path
 import shutil
 import datetime
-
-EMOJI = {
-    "INFO": "ℹ️",
-    "WARNING": "⚠️",
-    "ERROR": "❌",
-    "SUCCESS": "✅",
-    "ADMIN": "🔒",
-    "ARROW": "➡️",
-    "USER": "👤",
-    "KEY": "🔑",
-    "SETTINGS": "⚙️"
-}
+from cursor_utils import EMOJI
 
 # global config cache
 _config_cache = None
